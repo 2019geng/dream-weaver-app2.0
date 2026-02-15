@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记录梦境 - 织梦</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 回退按钮 -->
+        <div class="back-btn" onclick="window.history.back()">
+            <
+        </div>
+        
+        <h2 style="margin-bottom: 24px;">记录梦境</h2>
+        
+        <!-- 标题输入 -->
+        <div class="form-item">
+            <input type="text" class="form-input" placeholder="请输入梦境标题（必填）" id="titleInput">
+        </div>
+        
+        <!-- 内容输入 -->
+        <div class="form-item">
+            <textarea class="form-textarea" placeholder="请描述你的梦境..." id="contentInput" style="min-height: 177px;"></textarea>
+            <!-- 上传按钮和媒体展示 -->
+            <div class="upload-section">
+                <!-- 上传按钮 -->
+                <div class="upload-btn-square" onclick="uploadMedia()">
+                    <div class="upload-plus">+</div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <!-- 意象标签 -->
+        <div class="form-item">
+            <!-- 已选标签 -->
+            <div class="selected-tags" id="selectedTags">
+                <!-- 已选标签会通过JavaScript动态生成 -->
+            </div>
+            <!-- 推荐标签 -->
+            <div class="tag-recommendations" id="tagRecommendations">
+                <!-- 推荐标签会通过JavaScript动态生成 -->
+            </div>
+            <!-- 自定义标签输入 -->
+            <div class="custom-tag-input">
+                <input type="text" placeholder="输入自定义标签" id="customTagInput" onkeypress="addCustomTag(event)">
+                <button onclick="addCustomTagFromInput()">添加</button>
+            </div>
+        </div>
+        
+        <!-- AI工具 -->
+        <div style="display: flex; gap: 12px; margin-top: 12px; margin-bottom: 0;">
+            <!-- AI造梦入口 -->
+            <div class="ai-dream-entry small" onclick="goToAiDream()">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=AI%20icon%20magical&image_size=square" alt="AI造梦" class="ai-icon">
+                <div>
+                    <h3 class="ai-text">AI造梦</h3>
+                    <p class="ai-desc">用AI生成梦境画面</p>
+                </div>
+            </div>
+            <!-- AI解梦入口 -->
+            <div class="ai-dream-entry small" onclick="goToAiInterpret()">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=AI%20interpretation%20icon&image_size=square" alt="AI解梦" class="ai-icon">
+                <div>
+                    <h3 class="ai-text">AI解梦</h3>
+                    <p class="ai-desc">用AI解析梦境含义</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 操作栏 -->
+        <div style="display: flex; gap: 12px; margin-top: 0;">
+            <button class="action-btn btn-secondary small-btn" onclick="cancel()">取消</button>
+            <button class="action-btn btn-secondary small-btn" onclick="saveDraft()">存草稿</button>
+            <button class="action-btn btn-primary small-btn" onclick="publishDream()">发布</button>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="tab-bar">
+        <div class="tab-item" onclick="navigateTo('index.html')">
+            <span>织梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('ai-dream.html')">
+            <span>造梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('dream-calendar.html')">
+            <span>解梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('my.html')">
+            <span>我的</span>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreavor活动详情 - 织梦</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .activity-container {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .activity-header {
+            margin-bottom: 30px;
+        }
+        
+        .activity-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .activity-date {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .activity-poster {
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .activity-poster img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .activity-description {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-align: left;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .activity-description h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .activity-description p {
+            margin-bottom: 15px;
+        }
+        
+        .activity-btn {
+            display: inline-block;
+            background-color: #6a11cb;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .activity-btn:hover {
+            background-color: #5a0dbf;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 回退按钮 -->
+        <div class="back-btn" onclick="window.history.back()">
+            <
+        </div>
+        
+        <div class="activity-container">
+            <div class="activity-header">
+                <h1 class="activity-title">Dreavor造梦师活动</h1>
+                <p class="activity-date">2026年2月1日 - 2026年3月31日</p>
+            </div>
+            
+            <div class="activity-poster">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dream%20event%20poster%20colorful%20magic&image_size=landscape_16_9" alt="Dreavor造梦师活动海报">
+            </div>
+            
+            <div class="activity-description">
+                <h3>活动介绍</h3>
+                <p>欢迎参加Dreavor造梦师活动！这是一场关于梦境创造与分享的盛宴，邀请所有热爱做梦的朋友一起参与。</p>
+                
+                <h3>活动内容</h3>
+                <p>1. <strong>梦境创作</strong>：使用AI造梦功能，创作属于你的独特梦境画面</p>
+                <p>2. <strong>梦境分享</strong>：将你的梦境分享到造梦广场，与其他造梦师交流</p>
+                <p>3. <strong>梦境解析</strong>：参与AI解梦活动，探索潜意识的奥秘</p>
+                <p>4. <strong>梦境评选</strong>：每周评选最受欢迎的梦境作品，获奖者将获得神秘奖励</p>
+                
+                <h3>参与方式</h3>
+                <p>1. 下载并注册织梦App</p>
+                <p>2. 点击首页"Dreavor活动"进入活动页面</p>
+                <p>3. 开始你的造梦之旅！</p>
+                
+                <h3>活动奖励</h3>
+                <p>• 每周最佳梦境：精美梦境周边礼盒</p>
+                <p>• 月度造梦大师：智能手环</p>
+                <p>• 活动参与奖：织梦App会员体验卡</p>
+            </div>
+            
+            <a href="javascript:void(0);" class="activity-btn" onclick="return false;">立即参与</a>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="tab-bar">
+        <div class="tab-item" onclick="navigateTo('index.html')">
+            <span>织梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('ai-dream.html')">
+            <span>造梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('dream-calendar.html')">
+            <span>解梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('my.html')">
+            <span>我的</span>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

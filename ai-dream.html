@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI造梦 - 织梦</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container" style="display: flex; flex-direction: column;">
+        <!-- 顶部区域：回退按钮 + 标题 -->
+        <div style="display: flex; align-items: center; margin-bottom: 16px;">
+            <!-- 回退按钮 -->
+            <div class="back-btn" onclick="window.history.back()" style="margin-right: 12px;">
+                <
+            </div>
+            
+            <h2 style="margin: 0;">AI造梦</h2>
+        </div>
+        
+        <div style="flex: 1;">
+        
+        <!-- 梦境标题 -->
+        <div class="form-item">
+            <input type="text" class="form-input" placeholder="请输入梦境标题（必填）" id="dreamTitle">
+        </div>
+        
+        <!-- 梦境描述 -->
+        <div class="form-item">
+            <textarea class="form-textarea" placeholder="请描述你想要的梦境画面，越详细越好..." id="aiPrompt" style="min-height: 177px;"></textarea>
+            <!-- 上传按钮 -->
+            <div class="upload-section">
+                <div class="upload-btn-square" onclick="uploadMedia()">
+                    <div class="upload-plus">+</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 意象标签 -->
+        <div class="form-item">
+            <!-- 已选标签 -->
+            <div class="selected-tags" id="selectedTags">
+                <!-- 已选标签会通过JavaScript动态生成 -->
+            </div>
+            <!-- 推荐标签 -->
+            <div class="tag-recommendations" id="tagRecommendations">
+                <!-- 推荐标签会通过JavaScript动态生成 -->
+            </div>
+            <!-- 自定义标签输入 -->
+            <div class="custom-tag-input">
+                <input type="text" placeholder="输入自定义标签" id="customTagInput" onkeypress="addCustomTag(event)">
+                <button onclick="addCustomTagFromInput()">添加</button>
+            </div>
+        </div>
+        
+        <!-- 生成按钮 -->
+        <div style="display: flex; gap: 12px; margin-top: 12px;">
+            <button class="action-btn btn-secondary" style="width: 50%;" onclick="generateAiDreamImage()">
+                生成图片
+            </button>
+            <button class="action-btn btn-primary" style="width: 50%;" onclick="generateAiDreamVideo()">
+                生成视频
+            </button>
+        </div>
+        
+        <!-- 加载动画 -->
+        <div class="loading" id="loading" style="display: none;"></div>
+        
+        <!-- 生成结果 -->
+        <div id="aiResult" style="display: none; margin-top: 24px;">
+            <!-- 结果会通过JavaScript动态生成 -->
+            <!-- 操作按钮 -->
+            <div style="display: flex; gap: 12px; margin-top: 16px;">
+                <button class="action-btn btn-secondary small-btn" onclick="cancelAiDream()">取消</button>
+                <button class="action-btn btn-secondary small-btn" onclick="saveAiDreamDraft()">存草稿</button>
+                <button class="action-btn btn-primary small-btn" onclick="publishAiDream()">发布</button>
+            </div>
+        </div>
+        
+        <!-- 示例结果 -->
+        <div class="dream-card" style="margin-top: 24px;">
+            <h4 class="dream-title">示例：奇幻森林</h4>
+            <p style="font-size: 14px; line-height: 1.5; color: var(--text-color); margin-bottom: 16px;">我梦见自己走进了一片奇幻的森林，树木高大茂密，叶子闪烁着五彩斑斓的光芒。地上开满了各种从未见过的花朵，空气中弥漫着香甜的气息。突然，我看到一只会说话的兔子，它邀请我去参加森林里的派对。我跟着它穿过一条小溪，来到一片空地，那里有各种各样的动物在跳舞唱歌，非常热闹。我和它们一起度过了愉快的时光，直到太阳升起，我才醒过来。</p>
+            <!-- 参考图 -->
+            <div class="upload-section" style="margin: 16px 0;">
+                <div class="media-item">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=forest%20reference%20image&image_size=square" alt="参考图" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+            </div>
+            <!-- 标签 -->
+            <div class="dream-tags" style="margin: 16px 0;">
+                <span class="tag">奇幻</span>
+                <span class="tag">森林</span>
+                <span class="tag">愉悦</span>
+                <span class="tag">动物</span>
+            </div>
+            <!-- AI生成的梦境画面 -->
+            <div style="margin-top: 16px;">
+                <h5 style="font-size: 14px; font-weight: 500; color: var(--text-color); margin-bottom: 12px;">AI生成的梦境画面</h5>
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fantasy%20forest%20magical%20dream%20with%20colorful%20lights%20and%20flowers%20and%20talking%20rabbit&image_size=landscape_16_9" alt="AI生成的奇幻森林" class="dream-image">
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="tab-bar">
+        <div class="tab-item" onclick="navigateTo('index.html')">
+            <span>织梦</span>
+        </div>
+        <div class="tab-item active" onclick="navigateTo('ai-dream.html')">
+            <span>造梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('dream-calendar.html')">
+            <span>解梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('my.html')">
+            <span>我的</span>
+        </div>
+    </nav>
+
+    <script>
+        // 页面加载时填充数据
+        window.addEventListener('load', function() {
+            // 从localStorage获取数据
+            const dreamData = localStorage.getItem('dreamData');
+            if (dreamData) {
+                const data = JSON.parse(dreamData);
+                
+                // 填充标题
+                if (data.title) {
+                    const titleInput = document.getElementById('dreamTitle');
+                    if (titleInput) {
+                        titleInput.value = data.title;
+                    }
+                }
+                
+                // 填充描述
+                if (data.content) {
+                    const contentInput = document.getElementById('aiPrompt');
+                    if (contentInput) {
+                        contentInput.value = data.content;
+                    }
+                }
+                
+                // 填充图片
+                if (data.media && data.media.length > 0) {
+                    // 更新uploadedMedia数组
+                    if (window.uploadedMedia) {
+                        window.uploadedMedia = [];
+                        data.media.forEach(mediaUrl => {
+                            window.uploadedMedia.push({ url: mediaUrl, type: 'image' });
+                        });
+                    }
+                    
+                    const uploadSection = document.querySelector('.upload-section');
+                    if (uploadSection) {
+                        // 清空上传区域
+                        uploadSection.innerHTML = '';
+                        
+                        // 添加媒体项
+                        data.media.forEach((mediaUrl, index) => {
+                            const mediaItem = document.createElement('div');
+                            mediaItem.className = 'media-item';
+                            mediaItem.innerHTML = `
+                                <img src="${mediaUrl}" alt="上传的图片" style="width: 100%; height: 100%; object-fit: cover;">
+                                <div class="media-delete" onclick="deleteMedia(${index})">&times;</div>
+                            `;
+                            uploadSection.appendChild(mediaItem);
+                        });
+                        
+                        // 添加上传按钮
+                        const uploadBtn = document.createElement('div');
+                        uploadBtn.className = 'upload-btn-square';
+                        uploadBtn.onclick = uploadMedia;
+                        uploadBtn.innerHTML = '<div class="upload-plus">+</div>';
+                        uploadSection.appendChild(uploadBtn);
+                    }
+                }
+                
+                // 填充标签
+                if (data.tags && data.tags.length > 0) {
+                    const selectedTags = document.getElementById('selectedTags') || document.querySelector('.selected-tags');
+                    if (selectedTags) {
+                        // 清空已选标签
+                        selectedTags.innerHTML = '';
+                        
+                        // 添加标签
+                        data.tags.forEach(tag => {
+                            const tagElement = document.createElement('span');
+                            tagElement.className = 'selected-tag';
+                            tagElement.innerHTML = `${tag} <span class="tag-remove" onclick="removeTag('${tag}')">×</span>`;
+                            selectedTags.appendChild(tagElement);
+                        });
+                    }
+                }
+                
+                // 清除localStorage中的数据
+                localStorage.removeItem('dreamData');
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

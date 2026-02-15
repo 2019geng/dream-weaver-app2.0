@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>织梦 - 梦境记录与解析</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 搜索框 -->
+        <div class="search-bar-container home-search">
+            <div class="search-bar">
+                <input type="text" placeholder="搜索梦境..." class="search-input" id="searchInput">
+                <button class="clear-btn" onclick="clearSearch()" style="display: none;">×</button>
+                <button class="search-btn" onclick="onSearch()">搜索</button>
+            </div>
+            
+            <!-- 搜索建议 -->
+            <div class="search-suggestions" id="searchSuggestions" style="display: none;">
+                <!-- 搜索建议会通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <!-- 功能卡片区域 -->
+        <div class="mini-card-section">
+            <!-- 记录梦境卡片 -->
+            <div class="mini-card wide" onclick="navigateTo('record-dream.html')">
+                <div class="mini-card-icon">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dream%20recording%20icon%20purple%20color&image_size=square" alt="记录梦境">
+                </div>
+                <div class="mini-card-title">记录梦境</div>
+            </div>
+            
+            <!-- 我的梦境卡片 -->
+            <div class="mini-card wide" onclick="navigateTo('my-dreams.html')">
+                <div class="mini-card-icon">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=my%20dreams%20collection%20icon%20green%20color&image_size=square" alt="我的梦境">
+                </div>
+                <div class="mini-card-title">我的梦境</div>
+            </div>
+        </div>
+        
+        <!-- Dreavor活动Banner -->
+        <div class="dream-banner" onclick="navigateTo('dreavor-activity.html')" style="cursor: pointer; position: relative; z-index: 1;">
+            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=colorful%20magical%20dream%20banner&image_size=landscape_16_9" alt="Dreavor活动" onclick="navigateTo('dreavor-activity.html')" style="pointer-events: none; width: 100%;">
+        </div>
+        
+        <!-- 造梦广场区域 -->
+        <div class="recommend-section">
+            <div class="section-header">
+                <h3 class="section-title">造梦广场</h3>
+            </div>
+            
+            <div class="dream-grid" id="dreamList">
+                <!-- 梦境卡片会通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="tab-bar">
+        <div class="tab-item active" onclick="navigateTo('index.html')">
+            <span>织梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('ai-dream.html')">
+            <span>造梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('dream-calendar.html')">
+            <span>解梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('my.html')">
+            <span>我的</span>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+    
+    <!-- 手机预览提示弹窗 -->
+    <div id="mobilePreviewModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.5); z-index: 9999; justify-content: center; align-items: center;">
+        <div style="background-color: white; border-radius: 12px; padding: 24px; max-width: 80%; max-height: 80%; overflow-y: auto;">
+            <h3 style="margin-top: 0; margin-bottom: 16px; color: #333;">手机预览提示</h3>
+            <p style="margin-bottom: 16px; line-height: 1.5; color: #666;">在电脑端预览时，您可以通过以下步骤模拟手机竖屏效果：</p>
+            <ol style="margin-bottom: 24px; line-height: 1.5; color: #666; padding-left: 20px;">
+                <li>右键点击页面，选择"检查"或按 <strong>F12</strong> 打开开发者工具</li>
+                <li>点击左上角的"切换设备工具栏"按钮（通常是一个手机和电脑的图标）</li>
+                <li>在设备选择下拉菜单中选择手机设备（如iPhone 12 Pro、Pixel 5等）</li>
+                <li>确保屏幕方向是竖屏（portrait）</li>
+                <li>刷新页面，查看模拟的手机竖屏效果</li>
+            </ol>
+            <button onclick="closeMobilePreviewModal()" style="background-color: #6a11cb; color: white; border: none; border-radius: 8px; padding: 10px 20px; font-size: 16px; cursor: pointer; width: 100%;">我知道了</button>
+        </div>
+    </div>
+    
+    <script>
+        // 页面加载时显示弹窗
+        window.addEventListener('load', function() {
+            // 检查是否是第一次访问
+            if (!localStorage.getItem('mobilePreviewShown')) {
+                setTimeout(function() {
+                    document.getElementById('mobilePreviewModal').style.display = 'flex';
+                }, 1000);
+            }
+        });
+        
+        // 关闭弹窗
+        function closeMobilePreviewModal() {
+            document.getElementById('mobilePreviewModal').style.display = 'none';
+            // 标记为已显示
+            localStorage.setItem('mobilePreviewShown', 'true');
+        }
+    </script>
+</body>
+</html>

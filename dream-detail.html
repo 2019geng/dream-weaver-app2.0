@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦境详情 - 织梦</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 回退按钮 -->
+        <div class="back-btn" onclick="window.history.back()">
+            <
+        </div>
+        
+        <!-- 梦境详情 -->
+        <div class="dream-detail" id="dreamDetail">
+            <!-- 内容会通过JavaScript动态生成 -->
+        </div>
+        
+        <!-- AI功能按钮区域 -->
+        <div class="ai-buttons-container">
+            <!-- AI造梦按钮 -->
+            <div class="ai-button ai-dream-button" onclick="goToAiDreamFromDetail()">
+                <div class="ai-banner-content">
+                    <div class="ai-banner-icon">✨</div>
+                    <div class="ai-banner-text">
+                        <h4>AI造梦</h4>
+                        <p>用AI创造属于你的梦境画面</p>
+                    </div>
+                    <div class="ai-banner-arrow">→</div>
+                </div>
+            </div>
+            
+            <!-- AI智能解梦按钮 -->
+            <div class="ai-button ai-interpret-button" onclick="goToAiInterpretFromDetail()">
+                <div class="ai-banner-content">
+                    <div class="ai-banner-icon">🧠</div>
+                    <div class="ai-banner-text">
+                        <h4>AI智能解梦</h4>
+                        <p>揭秘你的梦境含义，探索潜意识的奥秘</p>
+                    </div>
+                    <div class="ai-banner-arrow">→</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 评论区 -->
+        <div class="comments-section" id="commentsSection">
+            <div class="section-header">
+                <h3 class="section-title">评论区</h3>
+                <span class="comment-count" id="commentCount">0条评论</span>
+            </div>
+            
+            <div class="comments-list" id="commentsList">
+                <!-- 评论会通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="comments-more" id="commentsMore" style="display: none;">
+                <span onclick="loadMoreComments()">查看更多评论</span>
+            </div>
+        </div>
+        
+        <!-- 相关推荐 -->
+        <div class="recommend-section">
+            <div class="section-header">
+                <h3 class="section-title">相关推荐</h3>
+            </div>
+            <div class="dream-grid">
+                <!-- 推荐梦境会通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <!-- 底部评论栏 -->
+        <div class="bottom-comment-bar">
+            <div class="comment-input-container">
+                <input type="text" placeholder="说点什么..." class="comment-input" id="commentInput">
+            </div>
+            <div class="action-buttons">
+                <div class="action-button like-btn" onclick="likeDream()">
+                    <span class="action-icon">♥</span>
+                    <span class="action-text" id="likeCount">0</span>
+                </div>
+                <div class="action-button comment-btn" onclick="scrollToComments()">
+                    <span class="action-icon">💬</span>
+                    <span class="action-text" id="commentBtnCount">0</span>
+                </div>
+                <div class="action-button share-btn" onclick="showShareModal()">
+                    <span class="action-icon">↗</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 评论输入弹窗 -->
+        <div class="comment-modal" id="commentModal" style="display: none;">
+            <div class="comment-modal-header">
+                <span class="comment-modal-title">发表评论</span>
+                <div class="comment-modal-header-right">
+                    <span class="tool-item" onclick="insertImage()">
+                        <span class="tool-icon">🖼️</span>
+                    </span>
+                    <span class="comment-modal-close" onclick="closeCommentModal()">×</span>
+                </div>
+            </div>
+            <div class="comment-modal-body">
+                <textarea placeholder="说点什么..." class="comment-modal-textarea" id="commentModalTextarea"></textarea>
+            </div>
+            <div class="comment-modal-footer">
+                <button class="cancel-btn" onclick="closeCommentModal()">取消</button>
+                <button class="send-btn" onclick="sendComment()">发送</button>
+            </div>
+        </div>
+        
+        <!-- 分享弹窗 -->
+        <div class="share-modal" id="shareModal" style="display: none;">
+            <div class="share-modal-content">
+                <div class="share-modal-header">
+                    <span class="share-modal-title">分享</span>
+                    <span class="share-modal-close" onclick="closeShareModal()">×</span>
+                </div>
+                <div class="share-options">
+                    <div class="share-option" onclick="shareToWechat()">
+                        <span class="share-icon">💬</span>
+                        <span class="share-text">微信聊天</span>
+                    </div>
+                    <div class="share-option" onclick="shareToWechatMoments()">
+                        <span class="share-icon">🌍</span>
+                        <span class="share-text">微信朋友圈</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="tab-bar">
+        <div class="tab-item" onclick="navigateTo('index.html')">
+            <span>织梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('ai-dream.html')">
+            <span>造梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('dream-calendar.html')">
+            <span>解梦</span>
+        </div>
+        <div class="tab-item" onclick="navigateTo('my.html')">
+            <span>我的</span>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
